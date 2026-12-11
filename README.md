@@ -17,7 +17,7 @@ This action runs [release-change](https://github.com/release-change/release-chan
   - `contents: write`: to publish a GitHub release and commit release commits,
   - `issues: write`: to comment on issues,
   - `pull-requests: write`: to comment on pull requests and create release pull requests,
-  - `id-token: write`: if using [trusted publishing](https://docs.npmjs.com/trusted-publishers);
+  - `id-token: write`: if using [trusted publishing](https://docs.npmjs.com/trusted-publishers) or publishing with [provenance](https://docs.npmjs.com/generating-provenance-statements);
 - [workflow triggers](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows): `push` with the `branches` filter listing the branches on which releases should happen.
 
 > [!IMPORTANT]
@@ -65,7 +65,7 @@ Create a workflow file (you can call it `release.yml`) and save it in the `.gith
             contents: write # to be able to publish a GitHub release
             issues: write # to be able to comment on issues
             pull-requests: write # to be able to comment on pull requests
-            id-token: write # to enable use of OpenID Connect to publish to NPM with provenance
+            id-token: write # to enable use of OpenID Connect
           steps:
             - name: Checkout
               uses: actions/checkout@v7
@@ -100,7 +100,7 @@ Create a workflow file (you can call it `release.yml`) and save it in the `.gith
             contents: write # to be able to publish a GitHub release
             issues: write # to be able to comment on issues
             pull-requests: write # to be able to comment on pull requests
-            id-token: write # to enable use of OpenID Connect to publish to NPM with provenance
+            id-token: write # to enable use of OpenID Connect
           steps:
             - name: Checkout
               uses: actions/checkout@v7
@@ -150,7 +150,7 @@ Create a workflow file (you can call it `release.yml`) and save it in the `.gith
             contents: write # to be able to publish a GitHub release
             issues: write # to be able to comment on issues
             pull-requests: write # to be able to comment on pull requests
-            id-token: write # to enable use of OpenID Connect to publish to NPM with provenance
+            id-token: write # to enable use of OpenID Connect
           steps:
             - name: Checkout
               uses: actions/checkout@v7
@@ -187,6 +187,7 @@ Create a workflow file (you can call it `release.yml`) and save it in the `.gith
             contents: write # to be able to publish a GitHub release
             issues: write # to be able to comment on issues
             pull-requests: write # to be able to comment on pull requests
+            id-token: write # to enable use of OpenID Connect to publish to NPM with provenance
           steps:
             - name: Checkout
               uses: actions/checkout@v7
@@ -223,6 +224,7 @@ Create a workflow file (you can call it `release.yml`) and save it in the `.gith
             contents: write # to be able to publish a GitHub release
             issues: write # to be able to comment on issues
             pull-requests: write # to be able to comment on pull requests
+            id-token: write # to enable use of OpenID Connect to publish to NPM with provenance
           steps:
             - name: Checkout
               uses: actions/checkout@v7
@@ -274,6 +276,7 @@ Create a workflow file (you can call it `release.yml`) and save it in the `.gith
             contents: write # to be able to publish a GitHub release
             issues: write # to be able to comment on issues
             pull-requests: write # to be able to comment on pull requests
+            id-token: write # to enable use of OpenID Connect to publish to NPM with provenance
           steps:
             - name: Checkout
               uses: actions/checkout@v7
