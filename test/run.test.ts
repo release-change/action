@@ -82,7 +82,10 @@ describe.each(mockedReleaseChangeCommands)(
         expect.objectContaining({
           env: expect.objectContaining({
             RELEASE_TOKEN: mockedGithubToken,
-            ISSUE_PR_TOKEN: mockedGithubToken
+            ISSUE_PR_TOKEN: mockedGithubToken,
+            GIT_CONFIG_COUNT: "1",
+            GIT_CONFIG_KEY_0: `url.https://x-access-token:${mockedGithubToken}@github.com/.insteadOf`,
+            GIT_CONFIG_VALUE_0: "https://github.com/"
           })
         })
       );
