@@ -13,7 +13,9 @@ This action runs [release-change](https://github.com/release-change/release-chan
 
 ## Requirements
 
-- [Job permissions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idpermissions):
+- [Node.js](https://nodejs.org): see the [version requirements](./SECURITY.md#supported-nodejs-versions);
+- [`npm`](https://docs.npmjs.com/cli), [`pnpm`](https://pnpm.io) or [`yarn`](https://yarnpkg.com): see the [version requirements](./SECURITY.md#supported-package-manager-versions);
+- [job permissions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idpermissions):
   - `contents: write`: to publish a GitHub release and commit release commits,
   - `issues: write`: to comment on issues,
   - `pull-requests: write`: to comment on pull requests and create release pull requests,
@@ -298,7 +300,7 @@ Create a workflow file (you can call it `release.yml`) and save it in the `.gith
 | Inputs         | Description                                                                                                                                    |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `github-token` | The GitHub token to use for authentication. Defaults to the token provided by GitHub. To use a custom token, pass it explicitly to this input. |
-| `npm-token`    | The token to use to publish to NPM without trust publishing.                                                                                   |
+| `npm-token`    | The token to use to publish to NPM without trusted publishing.                                                                                 |
 
 ## Get help
 

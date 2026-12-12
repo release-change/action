@@ -29,7 +29,7 @@ body:
   - type: input
     id: project-version
     attributes:
-      label: action version
+      label: Action version
       description: The version of action you are using (“Latest” is not a valid response).
       placeholder: 1.0.0
     validations:
@@ -45,8 +45,8 @@ body:
   - type: input
     id: package-manager-version
     attributes:
-      label: pnpm version
-      description: The version of pnpm you are using (please check the [versions supported](https://github.com/release-change/action/blob/main/SECURITY.md#supported-package-manager-versions)).
+      label: npm / pnpm / yarn version
+      description: The version of npm / pnpm / yarn you are using (please check the [versions supported](https://github.com/release-change/action/blob/main/SECURITY.md#supported-package-manager-versions)).
       placeholder: pnpm 11.1.3
     validations:
       required: true

@@ -10,7 +10,7 @@ Node.js 24.0.0+ and 26.0.0+ are supported. **Odd major versions are not supporte
 
 ### Supported package manager versions
 
-`pnpm` 11.1.3+ is supported.
+`npm` 10.9.0+, `pnpm` 11.1.3+ and `yarn` 4.10.3+ are supported.
 
 ## Reporting a vulnerability
 

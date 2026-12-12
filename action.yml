@@ -1,5 +1,5 @@
-name: release-change GitHub Action
-description: GitHub Action to run release-change
+name: release-change
+description: A GitHub Action to automate releases with release-change
 
 runs:
   using: node24
@@ -11,5 +11,9 @@ inputs:
     required: false
     default: ${{ github.token }}
   npm-token:
-    description: The token to use to publish to NPM without trust publishing.
+    description: The token to use to publish to NPM without trusted publishing.
     required: false
+
+branding:
+  icon: package
+  color: gray-dark
