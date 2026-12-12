@@ -51,7 +51,7 @@ export const run = async (): Promise<void> => {
           if (code) reject(new Error(`release-change exited with code ${code}.`));
           else resolve();
         });
-      } else reject("The GitHub token must not be empty.");
+      } else reject(new Error("The GitHub token must not be empty."));
     } else {
       reject(
         new Error("No valid package manager found: it must be either `npm`, `pnpm` or `yarn`.")
