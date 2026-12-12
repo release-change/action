@@ -52,7 +52,7 @@ Make sure:
         git clone git@github.com:YOUR_USERNAME/action.git
 3.  go to the root of the repository and run:
 
-        cd @release-change/action
+        cd action
         pnpm install
 4.  run TypeScript and the test suites in watch mode:
 
