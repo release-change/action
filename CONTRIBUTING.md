@@ -67,6 +67,7 @@ Awesome! You are now able to contribute to @release-change/action.
 - `pnpm biome:format:check`: only checks formating errors,
 - `pnpm biome:lint`: checks linting errors only and fixes them,
 - `pnpm biome:lint:check`: only checks linting errors,
+- `pnpm build`: runs the TypeScript compiler once for type checking only and bundles,
 - `pnpm dev`: runs both the TypeScript compiler and the test suites in watch mode,
 - `pnpm tsc`: runs the TypeScript compiler once,
 - `pnpm tsc:watch`: runs the TypeScript compiler in watch mode,
