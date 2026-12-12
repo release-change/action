@@ -11,5 +11,5 @@ inputs:
     required: false
     default: ${{ github.token }}
   npm-token:
-    description: The token to use to publish to NPM without trust publishing.
+    description: The token to use to publish to NPM without trusted publishing.
     required: false
