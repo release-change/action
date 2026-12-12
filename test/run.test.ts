@@ -73,6 +73,10 @@ describe.each(mockedReleaseChangeCommands)(
       });
       await expect(run()).rejects.toThrow("Invalid command used.");
     });
+    it("should throw an error if the GitHub token is empty", async () => {
+      vi.mocked(core.getInput).mockReturnValueOnce("").mockReturnValueOnce("");
+      await expect(run()).rejects.toThrow("The GitHub token must not be empty.");
+    });
     it("should run the `$expectedCommand` command injecting the GitHub token", async () => {
       vi.mocked(core.getInput).mockReturnValueOnce(mockedGithubToken).mockReturnValueOnce("");
       await run();
