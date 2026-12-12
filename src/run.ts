@@ -25,7 +25,7 @@ export const run = async (): Promise<void> => {
   await new Promise<void>((resolve, reject) => {
     if (command) {
       core.setSecret(githubToken);
-      const { PRIVATE_KEY, WEBHOOK_SECRET, ...inheritedEnv } = process.env;
+      const inheritedEnv = process.env;
       const additionalEnv: ReleaseChangeEnv = {
         RELEASE_TOKEN: githubToken,
         ISSUE_PR_TOKEN: githubToken,
