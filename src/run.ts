@@ -50,6 +50,9 @@ export const run = async (): Promise<void> => {
         if (code) reject(new Error(`release-change exited with code ${code}.`));
         else resolve();
       });
-    } else reject(new Error("No valid package manager found."));
+    } else
+      reject(
+        new Error("No valid package manager found: it must be either `npm`, `pnpm` or `yarn`.")
+      );
   });
 };

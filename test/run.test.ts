@@ -35,7 +35,9 @@ beforeEach(() => {
 
 it("should throw an error if no valid package manager is found", async () => {
   vi.mocked(getPackageManager).mockReturnValue(null);
-  await expect(run()).rejects.toThrow("No valid package manager found.");
+  await expect(run()).rejects.toThrow(
+    "No valid package manager found: it must be either `npm`, `pnpm` or `yarn`."
+  );
 });
 describe.each(mockedReleaseChangeCommands)(
   "when the package manager is `$packageManager`",
