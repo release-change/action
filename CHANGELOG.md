@@ -1,5 +1,15 @@
 # @release-change/action
 
+## 0.1.4
+
+### Patch changes
+
+- throw error if GitHub token is empty ([`a8afbb7`](https://github.com/release-change/action/commit/a8afbb7e43cbd285b60a29b1f34a945452e5fcf4))
+
+---
+
+**Full changelog:** [`v0.1.3...v0.1.4`](https://github.com/release-change/action/compare/v0.1.3...v0.1.4)
+
 ## 0.1.3
 
 ### Patch changes
