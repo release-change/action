@@ -45,6 +45,34 @@ describe.each(mockedReleaseChangeCommands)(
     beforeEach(() => {
       vi.mocked(getPackageManager).mockReturnValue(packageManager);
     });
+    it("should throw an error in case of non-zero exit code", async () => {
+      const mockedErrorChildProcess = { ...mockedChildProcess, exitCode: 1 };
+      vi.mocked(core.getInput).mockReturnValueOnce(mockedGithubToken).mockReturnValueOnce("");
+      mockedSpawn.mockImplementation(() => {
+        setTimeout(() => {
+          const closeCallback = mockedErrorChildProcess.on.mock.calls.find(
+            call => call[0] === "close"
+          )?.[1];
+          if (closeCallback) closeCallback(1);
+        }, 0);
+        return mockedErrorChildProcess;
+      });
+      await expect(run()).rejects.toThrow("release-change exited with code 1.");
+    });
+    it("should throw an error if `spawn` triggers an `error` event", async () => {
+      const mockedErrorChildProcess = { ...mockedChildProcess, exitCode: 1 };
+      vi.mocked(core.getInput).mockReturnValueOnce(mockedGithubToken).mockReturnValueOnce("");
+      mockedSpawn.mockImplementation(() => {
+        setTimeout(() => {
+          const errorCallback = mockedErrorChildProcess.on.mock.calls.find(
+            call => call[0] === "error"
+          )?.[1];
+          if (errorCallback) errorCallback(new Error("Invalid command used."));
+        }, 0);
+        return mockedErrorChildProcess;
+      });
+      await expect(run()).rejects.toThrow("Invalid command used.");
+    });
     it("should run the `$expectedCommand` command injecting the GitHub token", async () => {
       vi.mocked(core.getInput).mockReturnValueOnce(mockedGithubToken).mockReturnValueOnce("");
       await run();
