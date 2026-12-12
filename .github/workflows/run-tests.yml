@@ -23,7 +23,5 @@ jobs:
         run: pnpm add typescript
       - name: Install Vitest
         run: pnpm add vitest
-      - name: Transpile
-        run: pnpm tsc
       - name: Run Vitest
         run: pnpm test
