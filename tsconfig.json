@@ -26,6 +26,7 @@
     "dist",
     "bin/**/*",
     "test/**/*",
+    "rolldown.config.*",
     "vitest.config.*",
     "node_modules"
   ]
