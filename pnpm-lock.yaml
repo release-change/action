@@ -12,8 +12,8 @@ importers:
         specifier: 3.0.1
         version: 3.0.1
       '@release-change/get-packages':
-        specifier: 0.5.4
-        version: 0.5.4
+        specifier: 0.5.5
+        version: 0.5.5
     devDependencies:
       '@biomejs/biome':
         specifier: 2.6.12
@@ -235,24 +235,24 @@ packages:
   '@oxc-project/types@0.164.0':
     resolution: {integrity: sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==}
 
-  '@release-change/config@0.5.3':
-    resolution: {integrity: sha512-J7hW3g03bwmEj1bSOrVSx/rTmcpbdTdx/wMtiVR2UtP3xLS8h1O1woXacYU5bIAS/Ubf9Fi3+jKv/iTlasM0Xw==}
+  '@release-change/config@0.5.4':
+    resolution: {integrity: sha512-S7L1h7z4O4JP8bPd8yZGMS/qMbqG4DleA+JJR+aq7y9Ut8lNiq8grd4T7UC8fp8mo9JjfLphv6It8y9ZeIn5xg==}
     engines: {node: ^22.12.0 || ^24.0.0 || ^26.0.0, npm: '>=10.9.0', pnpm: '>=11.1.3', yarn: '>=4.10.3'}
 
-  '@release-change/get-packages@0.5.4':
-    resolution: {integrity: sha512-LhXnYPq3gQ/nnNwxblIjAyLO1n7KpsRA6atQZwHnsDS4QeedLdpTibAQLQQ9LxQShHPzzrWd5hesUab6K52yCQ==}
+  '@release-change/get-packages@0.5.5':
+    resolution: {integrity: sha512-tMOAPtF9HNKzYqr6nHizVya9SWnWyt2Q2scjnxNbEFSapatWJbI+XAhtITOQjJyYThiktXnLbQB4yKYel7CcEA==}
     engines: {node: ^22.12.0 || ^24.0.0 || ^26.0.0, npm: '>=10.9.0', pnpm: '>=11.1.3', yarn: '>=4.10.3'}
 
-  '@release-change/logger@0.5.2':
-    resolution: {integrity: sha512-CjJaAqwziDnU2mEmLoHhLvozwwySjubDc+IwX34FECDhnDazKja5ZMt383oewxbFalnII97WUtvxvhYcnobFdQ==}
+  '@release-change/logger@0.5.3':
+    resolution: {integrity: sha512-lFEU/9HYZeVLX3pglhTjYwApSBfV3YwisrgjtXBb2vGm78vuqS2w7Kp16h69r+yIcAmAikWtr9J8JItXpnbkLw==}
     engines: {node: ^22.12.0 || ^24.0.0 || ^26.0.0, npm: '>=10.9.0', pnpm: '>=11.1.3', yarn: '>=4.10.3'}
 
   '@release-change/semver@0.3.2':
     resolution: {integrity: sha512-NMraa/p30s4KYQ876Z0uG+2nu/rFSWxhFSSWRwNm52C2wQGzCAYE8YCxaFXqylCQRckmyN1d4vspxFc8TMHCbA==}
     engines: {node: ^22.12.0 || ^24.0.0 || ^26.0.0, npm: '>=10.9.0', pnpm: '>=11.1.3', yarn: '>=4.10.3'}
 
-  '@release-change/shared@0.5.2':
-    resolution: {integrity: sha512-ZfAwT0T/MDlE5GX2D1B4LJ1hej9YUA6LvCQnDoOuxRBtgdE+dQsX7cStIqjEVBCevX7L8ndv3T2fqN4v7Fg8cA==}
+  '@release-change/shared@0.5.3':
+    resolution: {integrity: sha512-ksoz75WkpjYoKC4BNc01oliqii0y2HOsCg/wTwNl9FPOU0P0dx7uAkkY6abtlEW2UI6IdT3WGfOkUvouDlDJNg==}
     engines: {node: ^22.12.0 || ^24.0.0 || ^26.0.0, npm: '>=10.9.0', pnpm: '>=11.1.3', yarn: '>=4.10.3'}
 
   '@rolldown/binding-android-arm-eabi@1.3.4':
@@ -1286,25 +1286,25 @@ snapshots:
 
   '@oxc-project/types@0.164.0': {}
 
-  '@release-change/config@0.5.3':
+  '@release-change/config@0.5.4':
     dependencies:
-      '@release-change/logger': 0.5.2
-      '@release-change/shared': 0.5.2
+      '@release-change/logger': 0.5.3
+      '@release-change/shared': 0.5.3
 
-  '@release-change/get-packages@0.5.4':
+  '@release-change/get-packages@0.5.5':
     dependencies:
-      '@release-change/config': 0.5.3
-      '@release-change/logger': 0.5.2
+      '@release-change/config': 0.5.4
+      '@release-change/logger': 0.5.3
       '@release-change/semver': 0.3.2
-      '@release-change/shared': 0.5.2
+      '@release-change/shared': 0.5.3
 
-  '@release-change/logger@0.5.2':
+  '@release-change/logger@0.5.3':
     dependencies:
-      '@release-change/shared': 0.5.2
+      '@release-change/shared': 0.5.3
 
   '@release-change/semver@0.3.2': {}
 
-  '@release-change/shared@0.5.2': {}
+  '@release-change/shared@0.5.3': {}
 
   '@rolldown/binding-android-arm-eabi@1.3.4':
     optional: true
