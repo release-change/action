@@ -6,7 +6,7 @@ The latest version of action is currently supported with security updates.
 
 ### Supported Node.js versions
 
-Node.js 24.0.0+ is supported. **Odd major versions are not supported.**
+Node.js 24.x is supported. **Odd major versions are not supported.**
 
 ### Supported package manager versions
 
