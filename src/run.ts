@@ -7,6 +7,8 @@ import { getPackageManager } from "@release-change/get-packages";
 
 /**
  * Runs release-change.
+ *
+ * `http.https://github.com/.extraheader` is set to an empty value to discard the header persisted by `actions/checkout` when credentials are persisted.
  */
 export const run = async (): Promise<void> => {
   const packageManager = getPackageManager(process.cwd(), process.env);
@@ -27,13 +29,24 @@ export const run = async (): Promise<void> => {
       if (githubToken) {
         core.setSecret(githubToken);
         const inheritedEnv = process.env;
+        const parsedCount = Number.parseInt(inheritedEnv.GIT_CONFIG_COUNT ?? "", 10);
+        const offset = Number.isNaN(parsedCount) || parsedCount < 0 ? 0 : parsedCount;
+        const gitConfig: [string, string][] = [
+          [
+            `url.https://x-access-token:${githubToken}@github.com/.insteadOf`,
+            "https://github.com/"
+          ],
+          ["http.https://github.com/.extraheader", ""]
+        ];
         const additionalEnv: ReleaseChangeEnv = {
           RELEASE_TOKEN: githubToken,
           ISSUE_PR_TOKEN: githubToken,
-          GIT_CONFIG_COUNT: "1",
-          GIT_CONFIG_KEY_0: `url.https://x-access-token:${githubToken}@github.com/.insteadOf`,
-          GIT_CONFIG_VALUE_0: "https://github.com/"
+          GIT_CONFIG_COUNT: `${offset + gitConfig.length}`
         };
+        for (const [index, [key, value]] of gitConfig.entries()) {
+          additionalEnv[`GIT_CONFIG_KEY_${offset + index}`] = key;
+          additionalEnv[`GIT_CONFIG_VALUE_${offset + index}`] = value;
+        }
         if (npmToken) {
           core.setSecret(npmToken);
           additionalEnv.NPM_TOKEN = npmToken;
@@ -47,9 +60,12 @@ export const run = async (): Promise<void> => {
           stdio: ["ignore", "inherit", "inherit"]
         });
         childProcess.on("error", reject);
-        childProcess.on("close", code => {
-          if (code) reject(new Error(`release-change exited with code ${code}.`));
-          else resolve();
+        childProcess.on("close", (code, signal) => {
+          if (code === 0) resolve();
+          else {
+            const reason = signal ? `was killed by signal ${signal}` : `exited with code ${code}`;
+            reject(new Error(`release-change ${reason}.`));
+          }
         });
       } else reject(new Error("The GitHub token must not be empty."));
     } else {

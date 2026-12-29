@@ -16,7 +16,7 @@ This action runs [release-change](https://github.com/release-change/release-chan
 - [Node.js](https://nodejs.org): see the [version requirements](./SECURITY.md#supported-nodejs-versions);
 - [`npm`](https://docs.npmjs.com/cli), [`pnpm`](https://pnpm.io) or [`yarn`](https://yarnpkg.com): see the [version requirements](./SECURITY.md#supported-package-manager-versions);
 - [job permissions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idpermissions):
-  - `contents: write`: to publish a GitHub release and commit release commits,
+  - `contents: write`: to publish a GitHub release and create release commits,
   - `issues: write`: to comment on issues,
   - `pull-requests: write`: to comment on pull requests and create release pull requests,
   - `id-token: write`: if using [trusted publishing](https://docs.npmjs.com/trusted-publishers) or publishing with [provenance](https://docs.npmjs.com/generating-provenance-statements);
@@ -39,7 +39,7 @@ This action runs [release-change](https://github.com/release-change/release-chan
 > with:
 >   github-token: ${{ secrets.CUSTOM_GITHUB_TOKEN }}
 > ```
-> To set the `GITHUB_TOKEN` environment variable does not configure the action.
+> Setting the `GITHUB_TOKEN` environment variable does not configure the action.
 
 ### Workflow examples
 
@@ -49,252 +49,294 @@ Create a workflow file (you can call it `release.yml`) and save it in the `.gith
 
 - using `pnpm`:
 
+  ```yaml
+  name: Release
+
+  on:
+    push:
+      branches:
+        - main
+
+  permissions:
+    contents: read # for checkout
+
+  # recommended: avoid concurrent runs for the same branch
+  concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: false
+
+  jobs:
+    release:
       name: Release
-
-      on:
-        push:
-          branches:
-            - main
-
+      runs-on: ubuntu-latest
       permissions:
-        contents: read # for checkout
-
-      jobs:
-        release:
-          name: Release
-          runs-on: ubuntu-latest
-          permissions:
-            contents: write # to be able to publish a GitHub release
-            issues: write # to be able to comment on issues
-            pull-requests: write # to be able to comment on pull requests
-            id-token: write # to enable use of OpenID Connect
-          steps:
-            - name: Checkout
-              uses: actions/checkout@v7
-              with:
-                fetch-depth: 0 # to clone the whole Git history
-            - name: Install pnpm and setup Node.js
-              uses: pnpm/setup@v3
-              with:
-                version: 11
-                runtime: node@lts
-            - name: Install dependencies
-              run: pnpm clean-install
-            - name: Release and publish to NPM
-              uses: release-change/action@v0
+        contents: write # to be able to publish a GitHub release
+        issues: write # to be able to comment on issues
+        pull-requests: write # to be able to comment on pull requests
+        id-token: write # to enable use of OpenID Connect
+      steps:
+        - name: Checkout
+          uses: actions/checkout@v7
+          with:
+            fetch-depth: 0 # to clone the whole Git history
+        - name: Install pnpm and setup Node.js
+          uses: pnpm/setup@v3
+          with:
+            version: 11
+            runtime: node@lts
+        - name: Install dependencies
+          run: pnpm clean-install
+        - name: Release and publish to NPM
+          uses: release-change/action@v0
+  ```
 - using `yarn`:
 
+  ```yaml
+  name: Release
+
+  on:
+    push:
+      branches:
+        - main
+
+  permissions:
+    contents: read # for checkout
+
+  # recommended: avoid concurrent runs for the same branch
+  concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: false
+
+  jobs:
+    release:
       name: Release
-
-      on:
-        push:
-          branches:
-            - main
-
+      runs-on: ubuntu-latest
       permissions:
-        contents: read # for checkout
-
-      jobs:
-        release:
-          name: Release
-          runs-on: ubuntu-latest
-          permissions:
-            contents: write # to be able to publish a GitHub release
-            issues: write # to be able to comment on issues
-            pull-requests: write # to be able to comment on pull requests
-            id-token: write # to enable use of OpenID Connect
-          steps:
-            - name: Checkout
-              uses: actions/checkout@v7
-              with:
-                fetch-depth: 0 # to clone the whole Git history
-            - name: Setup Node.js
-              uses: actions/setup-node@v6
-              with:
-                node-version: "lts/*"
-            - name: Enable Corepack
-              shell: bash
-              run: |
-                npm install -g corepack
-                corepack enable
-            - name: Get Yarn cache directory
-              id: yarn-cache-dir
-              shell: bash
-              run: echo "dir=$(yarn config get cacheFolder)" >> "$GITHUB_OUTPUT"
-            - name: Get Yarn cache dependencies
-              uses: actions/cache@v6
-              with:
-                path: ${{ steps.yarn-cache-dir.outputs.dir }}
-                key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
-                restore-keys: |
-                  ${{ runner.os }}-yarn-
-            - name: Install dependencies
-              run: yarn install --immutable
-            - name: Release and publish to NPM
-              uses: release-change/action@v0
+        contents: write # to be able to publish a GitHub release
+        issues: write # to be able to comment on issues
+        pull-requests: write # to be able to comment on pull requests
+        id-token: write # to enable use of OpenID Connect
+      steps:
+        - name: Checkout
+          uses: actions/checkout@v7
+          with:
+            fetch-depth: 0 # to clone the whole Git history
+        - name: Setup Node.js
+          uses: actions/setup-node@v6
+          with:
+            node-version: "lts/*"
+        - name: Enable Corepack
+          shell: bash
+          run: |
+            npm install -g corepack
+            corepack enable
+        - name: Get Yarn cache directory
+          id: yarn-cache-dir
+          shell: bash
+          run: echo "dir=$(yarn config get cacheFolder)" >> "$GITHUB_OUTPUT"
+        - name: Get Yarn cache dependencies
+          uses: actions/cache@v6
+          with:
+            path: ${{ steps.yarn-cache-dir.outputs.dir }}
+            key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
+            restore-keys: |
+              ${{ runner.os }}-yarn-
+        - name: Install dependencies
+          run: yarn install --immutable
+        - name: Release and publish to NPM
+          uses: release-change/action@v0
+  ```
 - using `npm`:
 
+  ```yaml
+  name: Release
+
+  on:
+    push:
+      branches:
+        - main
+
+  permissions:
+    contents: read # for checkout
+
+  # recommended: avoid concurrent runs for the same branch
+  concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: false
+
+  jobs:
+    release:
       name: Release
-
-      on:
-        push:
-          branches:
-            - main
-
+      runs-on: ubuntu-latest
       permissions:
-        contents: read # for checkout
-
-      jobs:
-        release:
-          name: Release
-          runs-on: ubuntu-latest
-          permissions:
-            contents: write # to be able to publish a GitHub release
-            issues: write # to be able to comment on issues
-            pull-requests: write # to be able to comment on pull requests
-            id-token: write # to enable use of OpenID Connect
-          steps:
-            - name: Checkout
-              uses: actions/checkout@v7
-              with:
-                fetch-depth: 0 # to clone the whole Git history
-            - name: Setup Node.js
-              uses: actions/setup-node@v6
-              with:
-                node-version: "lts/*"
-                cache: "npm"
-            - name: Install dependencies
-              run: npm clean-install
-            - name: Release and publish to NPM
-              uses: release-change/action@v0
+        contents: write # to be able to publish a GitHub release
+        issues: write # to be able to comment on issues
+        pull-requests: write # to be able to comment on pull requests
+        id-token: write # to enable use of OpenID Connect
+      steps:
+        - name: Checkout
+          uses: actions/checkout@v7
+          with:
+            fetch-depth: 0 # to clone the whole Git history
+        - name: Setup Node.js
+          uses: actions/setup-node@v6
+          with:
+            node-version: "lts/*"
+            cache: "npm"
+        - name: Install dependencies
+          run: npm clean-install
+        - name: Release and publish to NPM
+          uses: release-change/action@v0
+  ```
 #### Without trusted publishing
 
 - using `pnpm`:
 
+  ```yaml
+  name: Release
+
+  on:
+    push:
+      branches:
+        - main
+
+  permissions:
+    contents: read # for checkout
+
+  # recommended: avoid concurrent runs for the same branch
+  concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: false
+
+  jobs:
+    release:
       name: Release
-
-      on:
-        push:
-          branches:
-            - main
-
+      runs-on: ubuntu-latest
       permissions:
-        contents: read # for checkout
-
-      jobs:
-        release:
-          name: Release
-          runs-on: ubuntu-latest
-          permissions:
-            contents: write # to be able to publish a GitHub release
-            issues: write # to be able to comment on issues
-            pull-requests: write # to be able to comment on pull requests
-            id-token: write # to enable use of OpenID Connect to publish to NPM with provenance
-          steps:
-            - name: Checkout
-              uses: actions/checkout@v7
-              with:
-                fetch-depth: 0 # to clone the whole Git history
-            - name: Install pnpm and setup Node.js
-              uses: pnpm/setup@v3
-              with:
-                version: 11
-                runtime: node@lts
-            - name: Install dependencies
-              run: pnpm clean-install
-            - name: Release and publish to NPM
-              uses: release-change/action@v0
-              with:
-                npm-token: ${{ secrets.NPM_TOKEN }}
+        contents: write # to be able to publish a GitHub release
+        issues: write # to be able to comment on issues
+        pull-requests: write # to be able to comment on pull requests
+        id-token: write # to enable use of OpenID Connect to publish to NPM with provenance
+      steps:
+        - name: Checkout
+          uses: actions/checkout@v7
+          with:
+            fetch-depth: 0 # to clone the whole Git history
+        - name: Install pnpm and setup Node.js
+          uses: pnpm/setup@v3
+          with:
+            version: 11
+            runtime: node@lts
+        - name: Install dependencies
+          run: pnpm clean-install
+        - name: Release and publish to NPM
+          uses: release-change/action@v0
+          with:
+            npm-token: ${{ secrets.NPM_TOKEN }}
+  ```
 - using `yarn`:
 
+  ```yaml
+  name: Release
+
+  on:
+    push:
+      branches:
+        - main
+
+  permissions:
+    contents: read # for checkout
+
+  # recommended: avoid concurrent runs for the same branch
+  concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: false
+
+  jobs:
+    release:
       name: Release
-
-      on:
-        push:
-          branches:
-            - main
-
+      runs-on: ubuntu-latest
       permissions:
-        contents: read # for checkout
-
-      jobs:
-        release:
-          name: Release
-          runs-on: ubuntu-latest
-          permissions:
-            contents: write # to be able to publish a GitHub release
-            issues: write # to be able to comment on issues
-            pull-requests: write # to be able to comment on pull requests
-            id-token: write # to enable use of OpenID Connect to publish to NPM with provenance
-          steps:
-            - name: Checkout
-              uses: actions/checkout@v7
-              with:
-                fetch-depth: 0 # to clone the whole Git history
-            - name: Setup Node.js
-              uses: actions/setup-node@v6
-              with:
-                node-version: "lts/*"
-            - name: Enable Corepack
-              shell: bash
-              run: |
-                npm install -g corepack
-                corepack enable
-            - name: Get Yarn cache directory
-              id: yarn-cache-dir
-              shell: bash
-              run: echo "dir=$(yarn config get cacheFolder)" >> "$GITHUB_OUTPUT"
-            - name: Get Yarn cache dependencies
-              uses: actions/cache@v6
-              with:
-                path: ${{ steps.yarn-cache-dir.outputs.dir }}
-                key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
-                restore-keys: |
-                  ${{ runner.os }}-yarn-
-            - name: Install dependencies
-              run: yarn install --immutable
-            - name: Release and publish to NPM
-              uses: release-change/action@v0
-              with:
-                npm-token: ${{ secrets.NPM_TOKEN }}
+        contents: write # to be able to publish a GitHub release
+        issues: write # to be able to comment on issues
+        pull-requests: write # to be able to comment on pull requests
+        id-token: write # to enable use of OpenID Connect to publish to NPM with provenance
+      steps:
+        - name: Checkout
+          uses: actions/checkout@v7
+          with:
+            fetch-depth: 0 # to clone the whole Git history
+        - name: Setup Node.js
+          uses: actions/setup-node@v6
+          with:
+            node-version: "lts/*"
+        - name: Enable Corepack
+          shell: bash
+          run: |
+            npm install -g corepack
+            corepack enable
+        - name: Get Yarn cache directory
+          id: yarn-cache-dir
+          shell: bash
+          run: echo "dir=$(yarn config get cacheFolder)" >> "$GITHUB_OUTPUT"
+        - name: Get Yarn cache dependencies
+          uses: actions/cache@v6
+          with:
+            path: ${{ steps.yarn-cache-dir.outputs.dir }}
+            key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
+            restore-keys: |
+              ${{ runner.os }}-yarn-
+        - name: Install dependencies
+          run: yarn install --immutable
+        - name: Release and publish to NPM
+          uses: release-change/action@v0
+          with:
+            npm-token: ${{ secrets.NPM_TOKEN }}
+  ```
 - using `npm`:
 
+  ```yaml
+  name: Release
+
+  on:
+    push:
+      branches:
+        - main
+
+  permissions:
+    contents: read # for checkout
+
+  # recommended: avoid concurrent runs for the same branch
+  concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: false
+
+  jobs:
+    release:
       name: Release
-
-      on:
-        push:
-          branches:
-            - main
-
+      runs-on: ubuntu-latest
       permissions:
-        contents: read # for checkout
-
-      jobs:
-        release:
-          name: Release
-          runs-on: ubuntu-latest
-          permissions:
-            contents: write # to be able to publish a GitHub release
-            issues: write # to be able to comment on issues
-            pull-requests: write # to be able to comment on pull requests
-            id-token: write # to enable use of OpenID Connect to publish to NPM with provenance
-          steps:
-            - name: Checkout
-              uses: actions/checkout@v7
-              with:
-                fetch-depth: 0 # to clone the whole Git history
-            - name: Setup Node.js
-              uses: actions/setup-node@v6
-              with:
-                node-version: "lts/*"
-                cache: "npm"
-            - name: Install dependencies
-              run: npm clean-install
-            - name: Release and publish to NPM
-              uses: release-change/action@v0
-              with:
-                npm-token: ${{ secrets.NPM_TOKEN }}
+        contents: write # to be able to publish a GitHub release
+        issues: write # to be able to comment on issues
+        pull-requests: write # to be able to comment on pull requests
+        id-token: write # to enable use of OpenID Connect to publish to NPM with provenance
+      steps:
+        - name: Checkout
+          uses: actions/checkout@v7
+          with:
+            fetch-depth: 0 # to clone the whole Git history
+        - name: Setup Node.js
+          uses: actions/setup-node@v6
+          with:
+            node-version: "lts/*"
+            cache: "npm"
+        - name: Install dependencies
+          run: npm clean-install
+        - name: Release and publish to NPM
+          uses: release-change/action@v0
+          with:
+            npm-token: ${{ secrets.NPM_TOKEN }}
+  ```
 ## API
 
 | Inputs         | Description                                                                                                                                    |
