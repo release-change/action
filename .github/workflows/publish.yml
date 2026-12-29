@@ -20,8 +20,6 @@ jobs:
     if: >-
       github.event.pull_request.merged == true && startsWith(github.event.pull_request.title, 'chore: release version package')
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - name: Create GitHub App token
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
