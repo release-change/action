@@ -29,15 +29,24 @@ export const run = async (): Promise<void> => {
       if (githubToken) {
         core.setSecret(githubToken);
         const inheritedEnv = process.env;
+        const parsedCount = Number.parseInt(inheritedEnv.GIT_CONFIG_COUNT ?? "", 10);
+        const offset = Number.isNaN(parsedCount) || parsedCount < 0 ? 0 : parsedCount;
+        const gitConfig: [string, string][] = [
+          [
+            `url.https://x-access-token:${githubToken}@github.com/.insteadOf`,
+            "https://github.com/"
+          ],
+          ["http.https://github.com/.extraheader", ""]
+        ];
         const additionalEnv: ReleaseChangeEnv = {
           RELEASE_TOKEN: githubToken,
           ISSUE_PR_TOKEN: githubToken,
-          GIT_CONFIG_COUNT: "2",
-          GIT_CONFIG_KEY_0: `url.https://x-access-token:${githubToken}@github.com/.insteadOf`,
-          GIT_CONFIG_VALUE_0: "https://github.com/",
-          GIT_CONFIG_KEY_1: "http.https://github.com/.extraheader",
-          GIT_CONFIG_VALUE_1: ""
+          GIT_CONFIG_COUNT: `${offset + gitConfig.length}`
         };
+        for (const [index, [key, value]] of gitConfig.entries()) {
+          additionalEnv[`GIT_CONFIG_KEY_${offset + index}`] = key;
+          additionalEnv[`GIT_CONFIG_VALUE_${offset + index}`] = value;
+        }
         if (npmToken) {
           core.setSecret(npmToken);
           additionalEnv.NPM_TOKEN = npmToken;
