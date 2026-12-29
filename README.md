@@ -16,7 +16,7 @@ This action runs [release-change](https://github.com/release-change/release-chan
 - [Node.js](https://nodejs.org): see the [version requirements](./SECURITY.md#supported-nodejs-versions);
 - [`npm`](https://docs.npmjs.com/cli), [`pnpm`](https://pnpm.io) or [`yarn`](https://yarnpkg.com): see the [version requirements](./SECURITY.md#supported-package-manager-versions);
 - [job permissions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idpermissions):
-  - `contents: write`: to publish a GitHub release and commit release commits,
+  - `contents: write`: to publish a GitHub release and create release commits,
   - `issues: write`: to comment on issues,
   - `pull-requests: write`: to comment on pull requests and create release pull requests,
   - `id-token: write`: if using [trusted publishing](https://docs.npmjs.com/trusted-publishers) or publishing with [provenance](https://docs.npmjs.com/generating-provenance-statements);
@@ -39,7 +39,7 @@ This action runs [release-change](https://github.com/release-change/release-chan
 > with:
 >   github-token: ${{ secrets.CUSTOM_GITHUB_TOKEN }}
 > ```
-> To set the `GITHUB_TOKEN` environment variable does not configure the action.
+> Setting the `GITHUB_TOKEN` environment variable does not configure the action.
 
 ### Workflow examples
 
