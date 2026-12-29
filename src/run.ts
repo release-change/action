@@ -7,6 +7,8 @@ import { getPackageManager } from "@release-change/get-packages";
 
 /**
  * Runs release-change.
+ *
+ * `http.https://github.com/.extraheader` is set to an empty value to discard the header persisted by `actions/checkout` when credentials are persisted.
  */
 export const run = async (): Promise<void> => {
   const packageManager = getPackageManager(process.cwd(), process.env);
@@ -30,9 +32,11 @@ export const run = async (): Promise<void> => {
         const additionalEnv: ReleaseChangeEnv = {
           RELEASE_TOKEN: githubToken,
           ISSUE_PR_TOKEN: githubToken,
-          GIT_CONFIG_COUNT: "1",
+          GIT_CONFIG_COUNT: "2",
           GIT_CONFIG_KEY_0: `url.https://x-access-token:${githubToken}@github.com/.insteadOf`,
-          GIT_CONFIG_VALUE_0: "https://github.com/"
+          GIT_CONFIG_VALUE_0: "https://github.com/",
+          GIT_CONFIG_KEY_1: "http.https://github.com/.extraheader",
+          GIT_CONFIG_VALUE_1: ""
         };
         if (npmToken) {
           core.setSecret(npmToken);
