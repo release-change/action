@@ -59,6 +59,11 @@ Create a workflow file (you can call it `release.yml`) and save it in the `.gith
       permissions:
         contents: read # for checkout
 
+      # recommended: avoid concurrent runs for the same branch
+      concurrency:
+        group: ${{ github.workflow }}-${{ github.ref }}
+        cancel-in-progress: false
+
       jobs:
         release:
           name: Release
@@ -93,6 +98,11 @@ Create a workflow file (you can call it `release.yml`) and save it in the `.gith
 
       permissions:
         contents: read # for checkout
+
+      # recommended: avoid concurrent runs for the same branch
+      concurrency:
+        group: ${{ github.workflow }}-${{ github.ref }}
+        cancel-in-progress: false
 
       jobs:
         release:
@@ -143,6 +153,11 @@ Create a workflow file (you can call it `release.yml`) and save it in the `.gith
 
       permissions:
         contents: read # for checkout
+
+      # recommended: avoid concurrent runs for the same branch
+      concurrency:
+        group: ${{ github.workflow }}-${{ github.ref }}
+        cancel-in-progress: false
 
       jobs:
         release:
@@ -181,6 +196,11 @@ Create a workflow file (you can call it `release.yml`) and save it in the `.gith
       permissions:
         contents: read # for checkout
 
+      # recommended: avoid concurrent runs for the same branch
+      concurrency:
+        group: ${{ github.workflow }}-${{ github.ref }}
+        cancel-in-progress: false
+
       jobs:
         release:
           name: Release
@@ -217,6 +237,11 @@ Create a workflow file (you can call it `release.yml`) and save it in the `.gith
 
       permissions:
         contents: read # for checkout
+
+      # recommended: avoid concurrent runs for the same branch
+      concurrency:
+        group: ${{ github.workflow }}-${{ github.ref }}
+        cancel-in-progress: false
 
       jobs:
         release:
@@ -269,6 +294,11 @@ Create a workflow file (you can call it `release.yml`) and save it in the `.gith
 
       permissions:
         contents: read # for checkout
+
+      # recommended: avoid concurrent runs for the same branch
+      concurrency:
+        group: ${{ github.workflow }}-${{ github.ref }}
+        cancel-in-progress: false
 
       jobs:
         release:
