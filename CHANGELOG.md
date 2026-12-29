@@ -1,5 +1,17 @@
 # @release-change/action
 
+## 0.1.6
+
+### Patch changes
+
+- make action fail when CLI is killed by signal ([`45c7c9f`](https://github.com/release-change/action/commit/45c7c9f21cfa645f29eea8563411d18f81ef4d05))
+- avoid overwriting existing `GITHUB_CONFIG_*` environment variables ([`a7c8c6a`](https://github.com/release-change/action/commit/a7c8c6a18ada90b8466cb2dd381e0eb0f2f692d4))
+- force use of custom GitHub token ([`f448c2a`](https://github.com/release-change/action/commit/f448c2a5fa8b6084d93f9ad630666d9ff6a71583))
+
+---
+
+**Full changelog:** [`v0.1.5...v0.1.6`](https://github.com/release-change/action/compare/v0.1.5...v0.1.6)
+
 ## 0.1.5
 
 ### Patch changes
