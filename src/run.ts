@@ -60,9 +60,12 @@ export const run = async (): Promise<void> => {
           stdio: ["ignore", "inherit", "inherit"]
         });
         childProcess.on("error", reject);
-        childProcess.on("close", code => {
-          if (code) reject(new Error(`release-change exited with code ${code}.`));
-          else resolve();
+        childProcess.on("close", (code, signal) => {
+          if (code === 0) resolve();
+          else {
+            const reason = signal ? `was killed by signal ${signal}` : `exited with code ${code}`;
+            reject(new Error(`release-change ${reason}.`));
+          }
         });
       } else reject(new Error("The GitHub token must not be empty."));
     } else {

@@ -49,6 +49,19 @@ describe.each(mockedReleaseChangeCommands)(
     beforeEach(() => {
       vi.mocked(getPackageManager).mockReturnValue(packageManager);
     });
+    it("should throw an error if the process is killed by a signal", async () => {
+      vi.mocked(core.getInput).mockReturnValueOnce(mockedGithubToken).mockReturnValueOnce("");
+      mockedSpawn.mockImplementation(() => {
+        setTimeout(() => {
+          const closeCallback = mockedChildProcess.on.mock.calls.find(
+            call => call[0] === "close"
+          )?.[1];
+          if (closeCallback) closeCallback(null, "SIGKILL");
+        }, 0);
+        return mockedChildProcess;
+      });
+      await expect(run()).rejects.toThrow("release-change was killed by signal SIGKILL.");
+    });
     it("should throw an error in case of non-zero exit code", async () => {
       const mockedErrorChildProcess = { ...mockedChildProcess, exitCode: 1 };
       vi.mocked(core.getInput).mockReturnValueOnce(mockedGithubToken).mockReturnValueOnce("");
