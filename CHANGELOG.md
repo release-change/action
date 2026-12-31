@@ -1,5 +1,15 @@
 # @release-change/action
 
+## 0.1.7
+
+### Patch changes
+
+- **deps:** update dependency @release-change/get-packages to v0.5.6 (#54) ([`0ecedda`](https://github.com/release-change/action/commit/0ecedda861029da55f867c1919396aaa93f0e42b))
+
+---
+
+**Full changelog:** [`v0.1.6...v0.1.7`](https://github.com/release-change/action/compare/v0.1.6...v0.1.7)
+
 ## 0.1.6
 
 ### Patch changes
