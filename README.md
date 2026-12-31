@@ -350,4 +350,4 @@ Create a workflow file (you can call it `release.yml`) and save it in the `.gith
 
 ## Copyright & licence
 
-© 2026 Victor Brito — Released under the [MIT licence](./LICENSE).
+© 2026-present Victor Brito — Released under the [MIT licence](./LICENSE).
